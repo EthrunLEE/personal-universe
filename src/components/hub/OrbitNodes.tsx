@@ -26,12 +26,13 @@ export default function OrbitNodes({ preview }: { preview: (id: ModuleId | null)
           <button
             key={mod.id}
             className="orbit-node"
+            data-node={mod.id}
             style={{ left: `${50 + Math.cos(theta) * 50}%`, top: `${50 + Math.sin(theta) * 50}%` }}
             onPointerEnter={event => { if (event.pointerType === 'mouse') preview(mod.id); }}
             onPointerLeave={() => preview(null)}
             onFocus={event => { if (event.currentTarget.matches(':focus-visible')) preview(mod.id); }}
             onBlur={() => preview(null)}
-            onClick={() => { preview(null); openModule(mod.id); }}
+            onClick={() => { preview(null); openModule(mod.id, 'orbit'); }}
             aria-label={`${mod.label}，${mod.subtitle}`}
           >
             <span className="node-icon" aria-hidden style={{ ['--icon-scale' as string]: scale }}>

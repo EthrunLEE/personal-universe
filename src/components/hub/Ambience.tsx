@@ -28,6 +28,40 @@ export default function Ambience() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    if (!enabled || !audio.current) return;
+    const { context, volume } = audio.current;
+    let sweep: OscillatorNode | undefined;
+    const stop = () => {
+      sweep?.stop();
+      sweep = undefined;
+    };
+    const play = (event: Event) => {
+      if (!(event instanceof CustomEvent) || document.hidden) return;
+      stop();
+      const { entering, duration } = event.detail;
+      const start = context.currentTime;
+      const length = duration / 1000;
+      const envelope = context.createGain();
+      envelope.gain.setValueAtTime(0, start);
+      envelope.gain.linearRampToValueAtTime(.055, start + length * (entering ? .6 : .38));
+      envelope.gain.exponentialRampToValueAtTime(.0001, start + length);
+      sweep = context.createOscillator();
+      sweep.frequency.setValueAtTime(entering ? 55 : 220, start);
+      sweep.frequency.exponentialRampToValueAtTime(entering ? 220 : 55, start + length);
+      sweep.connect(envelope).connect(volume);
+      sweep.start(start);
+      sweep.stop(start + length);
+    };
+    document.addEventListener('planet-warp', play);
+    document.addEventListener('planet-warp-stop', stop);
+    return () => {
+      document.removeEventListener('planet-warp', play);
+      document.removeEventListener('planet-warp-stop', stop);
+      stop();
+    };
+  }, [enabled]);
+
+  useEffect(() => {
     if (!audio.current) return;
     const { context, volume } = audio.current;
     let timer: number;

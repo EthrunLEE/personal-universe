@@ -30,7 +30,7 @@ export default function HubView() {
   const [preview, setPreview] = useState<ModuleId | null>(null);
 
   return (
-    <main className="hub" data-paused={paused || !!activeModule}>
+    <main className="hub" data-paused={paused || !!activeModule} data-still={paused}>
       <div className="stage">
         <IdentityPanel />
         <div className="system">
@@ -38,7 +38,7 @@ export default function HubView() {
           <OrbitNodes preview={setPreview} />
         </div>
         <footer className="instruments">
-          {!activeModule && <LocalTime />}
+          <LocalTime />
           <div className="control">
             <span className="hint" key={preview}>
               {preview ? modulesById[preview].hook : <><Mouse size={15} /> 拖动星球 · 点击节点探索</>}

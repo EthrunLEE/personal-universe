@@ -9,11 +9,14 @@ export function useUniverse() {
   const activeModule = moduleFromHash(hash);
   const reducedMotion = useReducedMotion();
 
-  function openModule(id: ModuleId) {
+  function openModule(id: ModuleId, origin?: 'orbit') {
     if (id === activeModule) return;
     navigate(hashForModule(id), {
       replace: !!activeModule,
-      state: { fromHub: !activeModule || state?.fromHub === true },
+      state: {
+        fromHub: !activeModule || state?.fromHub === true,
+        orbitOrigin: activeModule ? state?.orbitOrigin : origin === 'orbit' ? id : null,
+      },
     });
   }
 

@@ -47,8 +47,8 @@ export default function ReaderShell({ activeModule }: { activeModule: ModuleId }
 
   return (
     <motion.main className="reader" inert={!present}
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: reducedMotion ? 0 : 0.24 }}>
+      initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: reducedMotion ? 0 : 0.2 }}>
       <div className="reader-layout">
         <aside>
           <button className="back" onClick={closeModule}><ArrowLeft size={16} /> 返回首页</button>

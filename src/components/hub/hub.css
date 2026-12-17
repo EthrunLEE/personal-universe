@@ -113,9 +113,26 @@
   isolation: isolate;
   border-radius: 50%;
   overflow: hidden;
+  /* iOS Safari: transformed children break overflow+radius; clip-path stays circular */
+  clip-path: circle(50% at 50% 50%);
+  -webkit-clip-path: circle(50% at 50% 50%);
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 99.5%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 50%, #000 99.5%, transparent 100%);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   background: radial-gradient(circle at 28% 15%, #206681, #081932 55%, #020916);
 }
-.surface > div { background-image: url("/mineral.webp"); animation: spin 160s linear infinite; }
+.surface {
+  border-radius: 50%;
+}
+.surface > div {
+  border-radius: 50%;
+  background-image: url("/mineral.webp");
+  animation: spin 160s linear infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
 .shade { background-image: url("/shade.webp"); }
 .light { background-image: url("/light.webp"); mix-blend-mode: screen; }
 .planet .belt {

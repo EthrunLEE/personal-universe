@@ -274,10 +274,11 @@ export const labItems: LabItem[] = [
     tags: ['Workflow', 'Automation'],
   },
   {
-    title: '可交互产品 Demo',
-    status: 'coming',
-    description: '后续将陆续放入 AI 辅助产品研发实验与可点击原型，避免变成名词墙。',
-    tags: ['Demo', 'Coming Soon'],
+    title: '工作手机 Agent 集群',
+    status: 'live',
+    description:
+      '一套基于 Harness 架构、面向一线沟通的 Agent 编排底座。将工作手机上的微信、通话、短信，经会话切分与上下文工程后：由 Leader Agent 做意图识别与场景路由，再分派给客服、销售、预约等专业 Worker，通过工具调用把结果写回咨诉、工单、客户池与待办。',
+    tags: ['Harness', 'Leader-Worker', '工作手机', 'Agent 编排'],
   },
 ];
 

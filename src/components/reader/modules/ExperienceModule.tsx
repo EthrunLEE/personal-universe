@@ -25,15 +25,18 @@ function JobCard({
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.div
-        className="absolute -left-5 top-5 h-2.5 w-2.5 rounded-full border-2 md:-left-6"
-        animate={
-          open
-            ? { borderColor: '#83efff', backgroundColor: '#103445', scale: 1.15 }
-            : { borderColor: '#333340', backgroundColor: 'transparent', scale: 1 }
-        }
-        transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-      />
+      {/* Anchor on timeline axis; scale only the inner dot so transform doesn't shift it */}
+      <span className="absolute -left-4 top-[1.375rem] flex h-0 w-0 items-center justify-center">
+        <motion.span
+          className="block h-2.5 w-2.5 rounded-full border-2"
+          animate={
+            open
+              ? { borderColor: '#83efff', backgroundColor: '#103445', scale: 1.15 }
+              : { borderColor: '#333340', backgroundColor: 'transparent', scale: 1 }
+          }
+          transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+        />
+      </span>
       <div
         ref={tilt.ref}
         className="group relative"
@@ -103,8 +106,9 @@ export default function ExperienceModule() {
         hint="从消费端电商到企业服务，再到健康保障领域的产品管理。"
       />
 
-      <div className="relative space-y-4 pl-5 md:pl-6" style={{ perspective: 1200 }}>
-        <div className="absolute bottom-2 left-[7px] top-3 w-px bg-gradient-to-b from-teal via-teal/30 to-transparent md:left-[9px]" />
+      {/* pl-8 gutter; axis at left-4 (= gutter center) for both line and dots */}
+      <div className="relative space-y-4 pl-8" style={{ perspective: 1200 }}>
+        <div className="pointer-events-none absolute bottom-2 left-4 top-3 w-px -translate-x-1/2 bg-gradient-to-b from-teal via-teal/30 to-transparent" />
 
         {jobs.map((job, idx) => (
           <JobCard
